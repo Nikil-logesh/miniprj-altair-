@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Accuracy Report - LOS & Readmission</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h3 {
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .info-box h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .model-card {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .model-card h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #e2e8f0;
+        }
+
+        .metric-name {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .metric-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-unknown {
+            background: #fef3c7;
+            color: #f59e0b;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .checklist h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .checklist-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #cbd5e1;
+        }
+
+        .checklist-item:hover {
+            background: #e0f2fe;
+            border-left-color: #2563eb;
+        }
+
+        .checklist-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .section {
+            margin: 40px 0;
+        }
+
+        .section h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .guidelines {
+            display: grid;
+            gap: 15px;
+        }
+
+        .guideline-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .guideline-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .guideline-content h4 {
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .rating {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .excellent { background: #dcfce7; color: #16a34a; }
+        .good { background: #dbeafe; color: #2563eb; }
+        .fair { background: #fef3c7; color: #f59e0b; }
+        .poor { background: #fee2e2; color: #dc2626; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Model Accuracy Report</h1>
+        <p class="subtitle">Length of Stay & 30-Day Readmission Models</p>
+
+        <div class="warning-box">
+            <h3>⚠️ Status: Accuracy Metrics Not Found</h3>
+            <p><strong>Issue:</strong> The RMP files (<code>LOS process.rmp</code> and <code>re admission process.rmp</code>) contain only preprocessing workflows, not the actual trained models or performance metrics.</p>
+            <p style="margin-top: 10px;"><strong>Required Action:</strong> You need to extract the accuracy metrics from your RapidMiner Auto Model results.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ What Are RMP Files?</h3>
+            <p>The <code>.rmp</code> files in your project are <strong>RapidMiner Process</strong> files that define workflows for data preprocessing, transformation, and analysis. They contain the <strong>steps</strong> to prepare data and train models, but not the trained model objects themselves or their performance results.</p>
+        </div>
+
+        <!-- Current Status -->
+        <div class="section">
+            <h2>📋 Current Model Status</h2>
+            <div class="models-grid">
+                <!-- LOS Model -->
+                <div class="model-card">
+                    <h2>📅 Length of Stay (LOS) Model</h2>
+                    <p style="margin-bottom: 20px; color: #64748b;"><strong>Type:</strong> Regression (predicts days)</p>
+                    
+                    <div class="metric-item">
+                        <span class="metric-name">RMSE (Root Mean Square Error)</span>
+                        <span class="metric-value placeholder">? days <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <span class="metric-name">R² (R-squared)</span>
+                        <span class="metric-value placeholder">? % <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <span class="metric-name">MAE (Mean Absolute Error)</span>
+                        <span class="metric-value placeholder">? days <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+
+                    <div class="metric-item">
+                        <span class="metric-name">Training Examples</span>
+                        <span class="metric-value placeholder">? patients <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+                </div>
+
+                <!-- Readmission Model -->
+                <div class="model-card">
+                    <h2>🔄 30-Day Readmission Model</h2>
+                    <p style="margin-bottom: 20px; color: #64748b;"><strong>Type:</strong> Classification (Yes/No)</p>
+                    
+                    <div class="metric-item">
+                        <span class="metric-name">Accuracy</span>
+                        <span class="metric-value placeholder">? % <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <span class="metric-name">AUC (Area Under Curve)</span>
+                        <span class="metric-value placeholder">0.?? <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+                    
+                    <div class="metric-item">
+                        <span class="metric-name">Precision</span>
+                        <span class="metric-value placeholder">? % <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+
+                    <div class="metric-item">
+                        <span class="metric-name">Recall (Sensitivity)</span>
+                        <span class="metric-value placeholder">? % <span class="status-badge status-unknown">Unknown</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Guidelines -->
+        <div class="section">
+            <h2>🎯 Performance Guidelines</h2>
+            
+            <h3 style="color: #2563eb; margin: 30px 0 15px 0;">📊 LOS Model (Regression) Targets</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Excellent</th>
+                        <th>Good</th>
+                        <th>Fair</th>
+                        <th>Needs Work</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>RMSE</strong></td>
+                        <td><span class="rating excellent">&lt; 2 days</span></td>
+                        <td><span class="rating good">2-3 days</span></td>
+                        <td><span class="rating fair">3-4 days</span></td>
+                        <td><span class="rating poor">&gt; 4 days</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>R²</strong></td>
+                        <td><span class="rating excellent">&gt; 80%</span></td>
+                        <td><span class="rating good">60-80%</span></td>
+                        <td><span class="rating fair">40-60%</span></td>
+                        <td><span class="rating poor">&lt; 40%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MAE</strong></td>
+                        <td><span class="rating excellent">&lt; 1.5 days</span></td>
+                        <td><span class="rating good">1.5-2.5 days</span></td>
+                        <td><span class="rating fair">2.5-3.5 days</span></td>
+                        <td><span class="rating poor">&gt; 3.5 days</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #2563eb; margin: 30px 0 15px 0;">🔄 Readmission Model (Classification) Targets</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Excellent</th>
+                        <th>Good</th>
+                        <th>Fair</th>
+                        <th>Needs Work</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Accuracy</strong></td>
+                        <td><span class="rating excellent">&gt; 85%</span></td>
+                        <td><span class="rating good">75-85%</span></td>
+                        <td><span class="rating fair">65-75%</span></td>
+                        <td><span class="rating poor">&lt; 65%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>AUC</strong></td>
+                        <td><span class="rating excellent">&gt; 0.90</span></td>
+                        <td><span class="rating good">0.80-0.90</span></td>
+                        <td><span class="rating fair">0.70-0.80</span></td>
+                        <td><span class="rating poor">&lt; 0.70</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Precision</strong></td>
+                        <td><span class="rating excellent">&gt; 80%</span></td>
+                        <td><span class="rating good">70-80%</span></td>
+                        <td><span class="rating fair">60-70%</span></td>
+                        <td><span class="rating poor">&lt; 60%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recall</strong></td>
+                        <td><span class="rating excellent">&gt; 75%</span></td>
+                        <td><span class="rating good">65-75%</span></td>
+                        <td><span class="rating fair">55-65%</span></td>
+                        <td><span class="rating poor">&lt; 55%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- How to Find Metrics -->
+        <div class="section">
+            <h2>🔍 How to Find Your Model Accuracy</h2>
+            <div class="guidelines">
+                <div class="guideline-item">
+                    <span class="guideline-icon">1️⃣</span>
+                    <div class="guideline-content">
+                        <h4>Open RapidMiner Studio</h4>
+                        <p>Launch RapidMiner and open the project containing your LOS and Readmission models.</p>
+                    </div>
+                </div>
+
+                <div class="guideline-item">
+                    <span class="guideline-icon">2️⃣</span>
+                    <div class="guideline-content">
+                        <h4>Navigate to Results</h4>
+                        <p>Go to the <strong>Results</strong> tab or <strong>Repository</strong> → <strong>Results</strong> folder where Auto Model stored outputs.</p>
+                    </div>
+                </div>
+
+                <div class="guideline-item">
+                    <span class="guideline-icon">3️⃣</span>
+                    <div class="guideline-content">
+                        <h4>Look for Auto Model Results</h4>
+                        <p>Find results named like "Auto Model - LOS" or "Auto Model - Readmission" with performance vectors.</p>
+                    </div>
+                </div>
+
+                <div class="guideline-item">
+                    <span class="guideline-icon">4️⃣</span>
+                    <div class="guideline-content">
+                        <h4>Check Performance Vectors</h4>
+                        <p>Open the <strong>Performance</strong> or <strong>Performance Vector</strong> results to see accuracy metrics.</p>
+                    </div>
+                </div>
+
+                <div class="guideline-item">
+                    <span class="guideline-icon">5️⃣</span>
+                    <div class="guideline-content">
+                        <h4>Export or Screenshot</h4>
+                        <p>Export metrics to CSV or take screenshots for documentation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="checklist">
+            <h2>✅ Model Validation Checklist</h2>
+            <p style="margin-bottom: 20px; color: #64748b;">Use this checklist to ensure you have all necessary accuracy information:</p>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Found the trained LOS model object (not just the process)
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Found the trained Readmission model object
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Located Auto Model performance results for LOS
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Located Auto Model performance results for Readmission
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Documented RMSE, R², and MAE for LOS model
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Documented Accuracy, AUC, Precision, and Recall for Readmission model
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Verified validation method used (cross-validation, train/test split, etc.)
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Identified top feature importance for both models
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Checked for overfitting (training vs. test performance)
+                </label>
+            </div>
+            
+            <div class="checklist-item">
+                <label>
+                    <input type="checkbox">
+                    Ready to update web application with real metrics
+                </label>
+            </div>
+        </div>
+
+        <!-- Quick Commands -->
+        <div class="section">
+            <h2>💻 Quick Commands</h2>
+            <p style="margin-bottom: 15px;">If you have access to RapidMiner Server, use these API endpoints:</p>
+            
+            <div class="code-block">
+# List all processes<br>
+GET /api/rest/process<br>
+<br>
+# Get process results<br>
+GET /api/rest/process/{process-name}/results<br>
+<br>
+# Get specific model performance<br>
+GET /api/rest/process/{process-name}/results/Performance
+            </div>
+        </div>
+
+        <!-- Action Items -->
+        <div class="info-box">
+            <h3>📝 Next Steps</h3>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li style="margin: 10px 0;">Open RapidMiner Studio and locate your Auto Model results</li>
+                <li style="margin: 10px 0;">Extract all performance metrics for both models</li>
+                <li style="margin: 10px 0;">Document the metrics in a text file or spreadsheet</li>
+                <li style="margin: 10px 0;">Share the metrics to update the web application with real accuracy values</li>
+                <li style="margin: 10px 0;">Consider running additional validation if performance seems low</li>
+            </ol>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="index.html" class="btn">← Back to Prediction Tool</a>
+            <a href="ACCURACY_ANALYSIS.md" class="btn">📄 View Detailed Analysis</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Hospital Prediction Toolkit</strong></p>
+            <p>Model Accuracy Report | Generated: November 9, 2025</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">⚠️ This report is awaiting actual model performance data from RapidMiner</p>
+        </div>
+    </div>
+</body>
+</html>

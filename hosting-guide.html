@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Hosting Guide - Hospital Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #3d2d7c;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+        .option {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border-left: 5px solid #3d2d7c;
+        }
+        .option h2 {
+            color: #3d2d7c;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        .option .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .steps {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        .steps ol {
+            padding-left: 25px;
+        }
+        .steps li {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+        .time {
+            color: #f59e0b;
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+        }
+        .url-example {
+            background: #1e293b;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin-top: 15px;
+            word-break: break-all;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #3d2d7c 0%, #5a4a9c 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px 10px 10px 0;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .warning {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .warning h3 {
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        .comparison {
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #3d2d7c;
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f8f9ff;
+        }
+        .check {
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Host Your Website</h1>
+        <p class="subtitle">Choose the best option to make your Hospital Prediction Toolkit live!</p>
+
+        <!-- Option 1: Netlify -->
+        <div class="option">
+            <h2>Option 1: Netlify <span class="badge">EASIEST</span></h2>
+            <p><strong>Perfect for quick deployment - Just drag and drop!</strong></p>
+            <div class="steps">
+                <ol>
+                    <li>Go to <a href="https://app.netlify.com/drop" target="_blank">https://app.netlify.com/drop</a></li>
+                    <li>Open your "MINI prj" folder in File Explorer</li>
+                    <li>Select all files (Ctrl + A)</li>
+                    <li>Drag them to the Netlify page</li>
+                    <li>Wait 30 seconds - Done!</li>
+                </ol>
+                <span class="time">⚡ Time: 2 minutes</span>
+                <div class="url-example">
+                    Your URL: https://hospital-predictor.netlify.app
+                </div>
+            </div>
+        </div>
+
+        <!-- Option 2: GitHub Pages -->
+        <div class="option">
+            <h2>Option 2: GitHub Pages <span class="badge">RECOMMENDED</span></h2>
+            <p><strong>Best for contest submission - Shows your code to judges</strong></p>
+            <div class="steps">
+                <ol>
+                    <li>Create account at <a href="https://github.com" target="_blank">GitHub.com</a></li>
+                    <li>Click "+" → New repository</li>
+                    <li>Name it: "hospital-predictor-altair-2025"</li>
+                    <li>Upload all your files</li>
+                    <li>Go to Settings → Pages</li>
+                    <li>Select "main" branch → Save</li>
+                    <li>Wait 2 minutes - Your site is live!</li>
+                </ol>
+                <span class="time">⚡ Time: 10 minutes</span>
+                <div class="url-example">
+                    Your URL: https://yourusername.github.io/hospital-predictor-altair-2025
+                </div>
+            </div>
+        </div>
+
+        <!-- Option 3: Vercel -->
+        <div class="option">
+            <h2>Option 3: Vercel</h2>
+            <p><strong>Professional hosting with great performance</strong></p>
+            <div class="steps">
+                <ol>
+                    <li>Go to <a href="https://vercel.com" target="_blank">Vercel.com</a></li>
+                    <li>Sign up (use GitHub/Google)</li>
+                    <li>Click "Add New Project"</li>
+                    <li>Upload your files or connect GitHub repo</li>
+                    <li>Click "Deploy"</li>
+                </ol>
+                <span class="time">⚡ Time: 5 minutes</span>
+                <div class="url-example">
+                    Your URL: https://hospital-predictor.vercel.app
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="comparison">
+            <h2 style="text-align: center; color: #3d2d7c; margin-bottom: 20px;">Quick Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Setup Time</th>
+                        <th>Best For</th>
+                        <th>Free?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Netlify</strong></td>
+                        <td>2 min</td>
+                        <td>Quick demo</td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>GitHub Pages</strong></td>
+                        <td>10 min</td>
+                        <td>Contest submission</td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vercel</strong></td>
+                        <td>5 min</td>
+                        <td>Professional hosting</td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Warning Box -->
+        <div class="warning">
+            <h3>Before You Deploy:</h3>
+            <ul style="padding-left: 20px; margin-top: 10px;">
+                <li>Test your website locally (open index.html in browser)</li>
+                <li>Make sure all files are in the same folder</li>
+                <li>Check that prediction form works</li>
+                <li>Verify all links and buttons work</li>
+            </ul>
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <a href="https://app.netlify.com/drop" target="_blank" class="btn">Deploy to Netlify</a>
+            <a href="https://github.com/new" target="_blank" class="btn">Create GitHub Repo</a>
+            <a href="https://vercel.com/new" target="_blank" class="btn">Deploy to Vercel</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+            <p style="color: #64748b;">
+                <strong>My Recommendation:</strong> Use <strong>Netlify</strong> for instant deployment, 
+                then deploy to <strong>GitHub Pages</strong> for your contest submission.
+            </p>
+            <p style="color: #64748b; margin-top: 10px;">
+                Need help? Open <strong>HOSTING_GUIDE.md</strong> for detailed step-by-step instructions!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
