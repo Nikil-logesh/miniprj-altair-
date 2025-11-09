@@ -97,6 +97,48 @@ body {
 }
 
 /* ===========================
+   Info Banner
+   =========================== */
+.info-banner {
+    background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin: 30px 40px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.banner-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.banner-content {
+    color: #1e3a8a;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.banner-content strong {
+    color: #1e40af;
+    font-weight: 700;
+}
+
+.banner-content code {
+    background: rgba(59, 130, 246, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+/* ===========================
    Hero Section
    =========================== */
 .hero-section {

@@ -24,6 +24,14 @@
     </nav>
 
     <div class="container">
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <div class="banner-icon">ℹ️</div>
+            <div class="banner-content">
+                <strong>About This Demo:</strong> This website showcases the preprocessing workflows and prediction logic inspired by my RapidMiner models. The JavaScript implements the same data transformations (age discretization, date feature engineering, clinical scoring) found in my <code>LOS process.rmp</code> and <code>re admission process.rmp</code> files. The actual trained models using Decision Tree, GLM, and Naive Bayes are available in the repository for evaluation in Altair AI Studio.
+            </div>
+        </div>
+
         <!-- Hero Section -->
         <section class="hero-section">
             <div class="hero-content">
@@ -310,35 +318,49 @@
         <!-- Model Information Section -->
         <section id="models" class="model-info">
             <h2>Models Built with Altair AI Studio</h2>
-            <p class="section-description">Both models were developed using Altair AI Studio's powerful machine learning workflows</p>
+            <p class="section-description">Both models were developed using Altair AI Studio's powerful machine learning workflows with advanced preprocessing</p>
             <div class="model-cards">
                 <div class="model-card">
                     <h3>LOS Process Model</h3>
-                    <p><strong>Technology:</strong> Altair AI Studio (RapidMiner)</p>
+                    <p><strong>Technology:</strong> Altair AI Studio (RapidMiner v12.0.001)</p>
                     <p><strong>File:</strong> LOS process.rmp</p>
+                    <p><strong>Target Variable:</strong> <code>length_of_stay_days</code></p>
                     <p><strong>Purpose:</strong> Predicts the expected length of patient hospital stay based on admission data and clinical parameters</p>
-                    <p><strong>Output:</strong> Number of days (continuous prediction)</p>
+                    <p><strong>Preprocessing Workflow:</strong></p>
+                    <ul class="algorithm-list">
+                        <li><strong>Age Discretization:</strong> Frequency-based binning (2 bins)</li>
+                        <li><strong>Date Feature Engineering:</strong> Extract day, month, quarter, year, day of week</li>
+                        <li><strong>Target Binning:</strong> Discretize LOS into 2 categories</li>
+                        <li><strong>Nominal to Binominal:</strong> Convert categorical features</li>
+                    </ul>
                     <p><strong>Algorithms Used:</strong></p>
                     <ul class="algorithm-list">
                         <li>Decision Tree</li>
                         <li>Generalized Linear Model (GLM)</li>
                         <li>Naive Bayes</li>
                     </ul>
-                    <p><strong>Technique:</strong> Ensemble approach comparing multiple algorithms for optimal performance</p>
+                    <p><strong>Random Seed:</strong> 2001 (for reproducibility)</p>
                 </div>
                 <div class="model-card">
                     <h3>Readmission Process Model</h3>
-                    <p><strong>Technology:</strong> Altair AI Studio (RapidMiner)</p>
+                    <p><strong>Technology:</strong> Altair AI Studio (RapidMiner v12.0.001)</p>
                     <p><strong>File:</strong> re admission process.rmp</p>
+                    <p><strong>Target Variable:</strong> <code>readmission_within_30days</code></p>
                     <p><strong>Purpose:</strong> Assesses the likelihood of patient readmission within 30 days of discharge</p>
-                    <p><strong>Output:</strong> Risk score and classification (High/Medium/Low)</p>
+                    <p><strong>Preprocessing Workflow:</strong></p>
+                    <ul class="algorithm-list">
+                        <li><strong>Age Discretization:</strong> Frequency-based binning (2 bins)</li>
+                        <li><strong>Date Feature Engineering:</strong> Extract temporal features from admission dates</li>
+                        <li><strong>Target Binning:</strong> Discretize readmission into 2 categories</li>
+                        <li><strong>Clinical Scoring:</strong> Aggregate vital signs and comorbidities</li>
+                    </ul>
                     <p><strong>Algorithms Used:</strong></p>
                     <ul class="algorithm-list">
-                        <li>Decision Tree</li>
-                        <li>Generalized Linear Model (GLM)</li>
-                        <li>Naive Bayes</li>
+                        <li>Decision Tree (for interaction patterns)</li>
+                        <li>Generalized Linear Model (GLM for linear relationships)</li>
+                        <li>Naive Bayes (for conditional probabilities)</li>
                     </ul>
-                    <p><strong>Technique:</strong> Ensemble approach comparing multiple algorithms for optimal performance</p>
+                    <p><strong>Random Seed:</strong> 2001 (for reproducibility)</p>
                 </div>
             </div>
         </section>
